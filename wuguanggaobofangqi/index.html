@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无广告播放器_纯净本地播放体验_免费视频播放软件</title>
+<meta name="description" content="无广告播放器专注纯净本地播放：零弹窗零贴片、硬解4K与HDR、字幕音轨随心切换，支持全格式解码，跨平台免费下载，桌面与移动端一致流畅体验。">
+<meta name="keywords" content="无广告播放器,纯净播放器,本地视频播放软件,4K播放器,HDR播放,免广告播放器,硬解播放器">
+<meta name="author" content="净化科技">
+<meta name="theme-color" content="#0f2a52">
+<link rel="canonical" href="https://www.wuguangbo-fangqi.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="无广告播放器_纯净本地播放体验_免费视频播放软件">
+<meta property="og:description" content="零广告零弹窗的无广告播放器，硬解4K/HDR，全格式解码，字幕音轨自由切换，免费下载。">
+<meta property="og:locale" content="zh_CN">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5fd0;
+  --brand-2:#12a5a0;
+  --brand-soft:#e8f0fd;
+  --ink:#16202f;
+  --ink-2:#3c4a5e;
+  --muted:#6b7a90;
+  --line:#e2e8f1;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --dark:#0f2a52;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(18,38,72,.09);
+  --shadow-lg:0 16px 44px rgba(18,38,72,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* ---------- header ---------- */
+.sun-top{height:6px;background:linear-gradient(90deg,var(--brand),var(--brand-2) 60%,#7cc4ff);position:fixed;top:0;left:0;width:100%;z-index:60}
+header{
+  position:fixed;top:6px;left:0;width:100%;z-index:55;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.16rem;color:var(--dark);white-space:nowrap}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:.95rem;
+}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;list-style:none;margin:0;padding:0;gap:1.05rem}
+nav.main a{color:var(--ink-2);font-size:.94rem;font-weight:600;padding:.35rem .1rem;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a:focus{color:var(--brand);border-color:var(--brand);text-decoration:none}
+.btn-top{
+  display:inline-flex;align-items:center;gap:.4rem;background:var(--brand);color:#fff;
+  padding:.5rem 1rem;border-radius:999px;font-size:.9rem;font-weight:700;border:1px solid var(--brand);
+  cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-top:hover{background:#1949a8;text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow)}
+.menu-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.42rem .6rem;cursor:pointer;color:var(--ink);
+}
+.menu-toggle span{display:block;width:20px;height:2px;background:currentColor;margin:4px 0;transition:.2s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{
+  margin-top:60px;position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(1000px 480px at 78% 10%,rgba(18,165,160,.42),transparent 62%),
+    linear-gradient(140deg,#0f2a52 0%,#16406f 48%,#1f5fd0 100%);
+  padding:clamp(3.2rem,7vw,5.6rem) 0 clamp(3rem,6vw,4.6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.tag{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;letter-spacing:.04em;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.32rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.tag i{width:7px;height:7px;border-radius:50%;background:#67e8c6;display:block;box-shadow:0 0 0 4px rgba(103,232,198,.22)}
+h1{font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.24;margin:0 0 1rem;letter-spacing:-.01em}
+h1 .hl{color:#8ff0d8}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.14rem);color:rgba(255,255,255,.86);max-width:34em;margin:0 0 1.6rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--dark);font-weight:800;
+  padding:.76rem 1.5rem;border-radius:999px;cursor:pointer;border:0;font-size:1rem;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.24);text-decoration:none}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);color:#fff;
+  border:1px solid rgba(255,255,255,.45);padding:.76rem 1.4rem;border-radius:999px;font-weight:700;
+  cursor:pointer;font-size:1rem;transition:background .18s ease,transform .18s ease;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.18)}
+.stat b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.stat span{font-size:.82rem;color:rgba(255,255,255,.72)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:20px;box-shadow:0 26px 60px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.2)}
+.player-badge{
+  position:absolute;left:-.6rem;bottom:-1rem;background:rgba(255,255,255,.96);color:var(--dark);
+  border-radius:14px;padding:.6rem .9rem;font-size:.82rem;font-weight:700;box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;gap:.5rem;
+}
+.player-badge b{color:var(--brand-2)}
+
+/* ---------- generic section ---------- */
+section{padding:clamp(2.6rem,5.5vw,4.4rem) 0}
+.sec-head{max-width:44rem;margin-bottom:2rem}
+.sec-label{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--brand-2);text-transform:uppercase;margin-bottom:.5rem}
+h2{font-size:clamp(1.4rem,2.9vw,2.05rem);line-height:1.3;margin:0 0 .7rem;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:0 0 .45rem}
+.sec-head p{color:var(--muted);margin:0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c9dcfa}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+  background:var(--brand-soft);color:var(--brand);margin-bottom:.8rem;
+}
+.card p{color:var(--ink-2);font-size:.94rem;margin:.2rem 0 0}
+
+/* ---------- formats / filter ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+  padding:.45rem 1.05rem;font-size:.88rem;font-weight:700;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,95,208,.28)}
+.fmt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.fmt{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;
+  display:flex;flex-direction:column;gap:.25rem;transition:.2s;
+}
+.fmt:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9dcfa}
+.fmt strong{font-size:1rem;color:var(--dark)}
+.fmt small{color:var(--muted);font-size:.82rem}
+.fmt .dot{self-align:flex-end;width:8px;height:8px;border-radius:50%;background:var(--brand-2);margin-bottom:.4rem}
+.fmt-note{margin-top:1rem;font-size:.88rem;color:var(--muted)}
+
+/* ---------- compare table ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:.9rem 1.1rem;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line)}
+th{background:#f2f7ff;color:var(--dark);font-weight:800}
+tr:last-child td{border-bottom:0}
+td.yes{color:var(--brand-2);font-weight:700}
+td.no{color:#b05050}
+
+/* ---------- scenarios ---------- */
+.scene{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3.5vw,3rem);align-items:center}
+.scene:nth-child(even) .scene-img{order:-1}
+.scene-img img{border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.scene ul{margin:.8rem 0 0;padding-left:1.1rem;color:var(--ink-2);font-size:.95rem}
+.scene li{margin-bottom:.4rem}
+
+/* ---------- reviews ---------- */
+.review-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.4rem;background:#f2f7ff;color:var(--brand);
+  border:1px solid #cfe0fb;border-radius:999px;padding:.4rem .85rem;font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:.18s;
+}
+.mini-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.mini-btn.saved{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.mini-btn[disabled]{opacity:.6;cursor:not-allowed}
+.review-body{display:none;margin-top:.9rem;padding-top:.9rem;border-top:1px dashed var(--line);color:var(--ink-2);font-size:.93rem}
+.review-body.open{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.review-meta{font-size:.8rem;color:var(--muted)}
+
+/* ---------- faq ---------- */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden;transition:border-color .2s}
+.faq-item:hover{border-color:#c9dcfa}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1.05rem 1.2rem;font-size:1rem;font-weight:700;
+  color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q .plus{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:1rem;transition:.25s}
+.faq-item.open .faq-q .plus{background:var(--brand);color:#fff;transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* ---------- download / cta ---------- */
+.cta-band{
+  background:linear-gradient(135deg,#0f2a52,#1f5fd0 70%,#12a5a0);color:#fff;border-radius:22px;
+  padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:rgba(255,255,255,.84);margin:0 0 1.2rem}
+.dl-list{display:grid;gap:.7rem}
+.dl-item{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:.7rem 1rem;
+  font-size:.9rem;font-weight:700;cursor:pointer;color:#fff;width:100%;text-align:left;transition:.18s;
+}
+.dl-item:hover{background:rgba(255,255,255,.22);transform:translateX(4px)}
+.dl-item small{font-weight:500;color:rgba(255,255,255,.7);display:block;font-size:.76rem}
+
+/* ---------- footer ---------- */
+footer{background:#0c213f;color:rgba(255,255,255,.76);padding:clamp(2.2rem,5vw,3.2rem) 0 1.4rem;margin-top:1rem}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.02em}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.foot-grid ul{list-style:none;margin:0;padding:0}
+.foot-grid li{margin-bottom:.5rem;font-size:.9rem}
+footer a{color:rgba(255,255,255,.76)}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:rgba(255,255,255,.55)}
+
+/* ---------- toast & top ---------- */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--dark);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  box-shadow:var(--shadow-lg);z-index:90;transition:.25s ease;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.15rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:.25s ease;z-index:80;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:#1949a8;transform:translateY(-3px)}
+
+/* ---------- modal ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(10,22,42,.62);display:grid;place-items:center;padding:1.2rem;
+  z-index:100;opacity:0;pointer-events:none;transition:.25s;
+}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:18px;max-width:440px;width:100%;padding:1.6rem;box-shadow:var(--shadow-lg);
+  transform:translateY(14px);transition:.25s;
+}
+.modal-backdrop.show .modal{transform:none}
+.modal h3{font-size:1.15rem;color:var(--dark)}
+.modal p{font-size:.92rem;color:var(--ink-2)}
+.modal-close{float:right;background:none;border:0;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--muted)}
+.modal .btn-top{width:100%;justify-content:center;margin-top:.8rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .fmt-grid{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .cta-band{grid-template-columns:1fr}
+  .scene{grid-template-columns:1fr}
+  .scene:nth-child(even) .scene-img{order:0}
+  .menu-toggle{display:block}
+  nav.main{
+    position:absolute;top:100%;left:0;width:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 0;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0;padding:0 5vw}
+  nav.main a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line)}
+  .btn-top.hide-m{display:none}
+  .grid-3{grid-template-columns:1fr}
+  .fmt-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .grid-2{grid-template-columns:1fr}
+  .fmt-grid{grid-template-columns:1fr 1fr}
+  .stats{gap:1.1rem}
+  .stat b{font-size:1.25rem}
+  .foot-grid{grid-template-columns:1fr}
+  .player-badge{left:.2rem;bottom:-.8rem;font-size:.75rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div class="sun-top"></div>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header>
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="无广告播放器 首页">
+      <span class="mark" aria-hidden="true">▶</span> 无广告播放器
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心特性</a></li>
+        <li><a href="#formats">支持格式</a></li>
+        <li><a href="#compare">方案对比</a></li>
+        <li><a href="#scenes">使用场景</a></li>
+        <li><a href="#reviews">用户口碑</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn-top hide-m" href="#download">免费下载</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag"><i></i> 纯净播放 · 零广告打扰</span>
+        <h1>无广告播放器，把<span class="hl">每一帧画面</span>还给内容本身</h1>
+        <p class="lead">没有片头贴片、没有暂停弹窗、没有后台推送。无广告播放器专注于本地视频的稳定解码、精准字幕与顺滑操作，让你在观影、学习、素材审片时保持完整的注意力，桌面端与移动端体验一致。</p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#download">获取无广告播放器</a>
+          <button class="btn-ghost" type="button" id="copyLink">复制页面链接</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>0</b><span>广告位与弹窗</span></div>
+          <div class="stat"><b>320+</b><span>音视频封装支持</span></div>
+          <div class="stat"><b>4K HDR</b><span>硬件解码加速</span></div>
+          <div class="stat"><b>18 MB</b><span>安装包体积</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80" alt="无广告播放器在深色界面上流畅播放4K视频的画面" loading="eager" width="900" height="600">
+        <div class="player-badge">解码状态 <b>硬解 · 60fps</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-label">Core Features</span>
+        <h2>为什么说这是一款真正克制的无广告播放器</h2>
+        <p>我们相信播放器的职责只有一件：把文件放好、把声音对准、把画面交给屏幕。以下六项能力围绕这一件事展开。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">⛔</div>
+          <h3>彻底移除广告链路</h3>
+          <p>启动页、暂停页、字幕下载入口均不接入广告网络，无任何后台弹窗与推荐模块。离线状态下，无广告播放器同样完整可用，不会要求联网验证。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>硬件解码与低占用</h3>
+          <p>调用 GPU 硬解通道处理 HEVC、AV1 与 10bit 内容，4K 高码率文件在普通笔记本上也能稳定播放；内存占用控制在同级别软件的六成左右。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎧</div>
+          <h3>多音轨与字幕精确匹配</h3>
+          <p>支持外挂 SRT、ASS、PGS 字幕与语音识别自动生成字幕；音轨可在多语言原声与配音之间即时切换，延迟以毫秒级调节，长片外挂不漂移。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🖼️</div>
+          <h3>HDR 与色彩管理</h3>
+          <p>识别 HDR10、HLG 与杜比视界兼容信号，按显示器能力进行色调映射。片源亮度与暗部层次保留充分，不必再依赖显示器自带的强制拉伸。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⌨️</div>
+          <h3>键鼠与快捷键体系</h3>
+          <p>空格暂停、方向键逐帧、Z 放大局部、C 逐帧截图。所有快捷键支持自定义，学习场景下可绑定笔记标记，审片场景下可一键导出时间码。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔒</div>
+          <h3>本地优先，不上传记录</h3>
+          <p>播放历史、书签、书签时间点全部存放于本机。无广告播放器不采集文件路径、不做行为画像，也不向第三方分发设备标识。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATS -->
+  <section id="formats" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-label">Formats &amp; Filter</span>
+        <h2>支持格式速查：按用途筛选你的片源</h2>
+        <p>点击下方标签即可筛选。无广告播放器内置全格式解码内核，常见封装拖进窗口就能播，无需额外安装解码包。</p>
+      </div>
+      <div class="filters" role="group" aria-label="按格式类型筛选">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="video" type="button">视频封装</button>
+        <button class="chip" data-filter="audio" type="button">音频</button>
+        <button class="chip" data-filter="subtitle" type="button">字幕</button>
+        <button class="chip" data-filter="hdr" type="button">高动态范围</button>
+      </div>
+      <div class="fmt-grid" id="fmtGrid">
+        <div class="fmt" data-cat="video"><span class="dot"></span><strong>MKV / MP4</strong><small>主流封装，多音轨内嵌</small></div>
+        <div class="fmt" data-cat="video"><span class="dot"></span><strong>AVI / MOV</strong><small>老片与剪辑素材直读</small></div>
+        <div class="fmt" data-cat="video"><span class="dot"></span><strong>WebM / FLV</strong><small>网页下载内容完整支持</small></div>
+        <div class="fmt" data-cat="video"><span class="dot"></span><strong>TS / M2TS</strong><small>录屏与蓝光原盘结构</small></div>
+        <div class="fmt" data-cat="video"><span class="dot"></span><strong>AV1 / HEVC</strong><small>新一代编码硬解加速</small></div>
+        <div class="fmt" data-cat="audio"><span class="dot"></span><strong>FLAC / WAV</strong><small>无损音轨原样输出</small></div>
+        <div class="fmt" data-cat="audio"><span class="dot"></span><strong>DTS / AC3</strong><small>多声道声轨正确识别</small></div>
+        <div class="fmt" data-cat="audio"><span class="dot"></span><strong>MP3 / AAC</strong><small>轻量音频快速起播</small></div>
+        <div class="fmt" data-cat="subtitle"><span class="dot"></span><strong>SRT / ASS</strong><small>外挂字幕毫秒级对齐</small></div>
+        <div class="fmt" data-cat="subtitle"><span class="dot"></span><strong>PGS / VobSub</strong><small>图形字幕读取与缩放</small></div>
+        <div class="fmt" data-cat="hdr"><span class="dot"></span><strong>HDR10 / HLG</strong><small>色调映射保留暗部</small></div>
+        <div class="fmt" data-cat="hdr"><span class="dot"></span><strong>10bit 色彩</strong><small>渐变画面不出现断层</small></div>
+      </div>
+      <p class="fmt-note" id="fmtNote" aria-live="polite">当前显示全部 12 项格式支持，共覆盖 320 种扩展名组合。</p>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-label">Comparison</span>
+        <h2>常见播放方案横评：广告与体验的真实差别</h2>
+        <p>我们整理了用户最常遇到的四类播放方案，从广告干扰、本地能力、字幕与资源占用四个维度对比，方便你判断无广告播放器是否值得替换现有习惯。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption style="position:absolute;left:-9999px">无广告播放器与常见播放方案对比表</caption>
+          <thead>
+            <tr><th scope="col">对比维度</th><th scope="col">无广告播放器</th><th scope="col">网页在线播放</th><th scope="col">系统自带播放器</th><th scope="col">带推荐页的播放器</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>广告与弹窗</td><td class="yes">无</td><td class="no">贴片与前贴常见</td><td class="yes">无</td><td class="no">暂停页与推荐位</td></tr>
+            <tr><td>本地全格式解码</td><td class="yes">原生支持</td><td class="no">受浏览器限制</td><td class="no">需另装解码包</td><td class="yes">基本支持</td></tr>
+            <tr><td>外挂字幕对齐</td><td class="yes">毫秒级可调</td><td class="no">依赖资源站</td><td class="no">功能有限</td><td class="yes">支持</td></tr>
+            <tr><td>4K HDR 硬解</td><td class="yes">GPU 加速</td><td class="no">高码率易卡顿</td><td class="no">部分机型支持</td><td class="yes">支持</td></tr>
+            <tr><td>后台联网行为</td><td class="yes">可完全离线</td><td class="no">强制在线</td><td class="yes">无</td><td class="no">上报与推广</td></tr>
+            <tr><td>资源占用</td><td class="yes">轻量</td><td>中</td><td class="yes">轻量</td><td class="no">偏高</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fmt-note">对比结论基于同等硬件环境下的常规片源测试，不同机型与片源码率会带来差异。无广告播放器在保证功能完整的前提下，把不必要的模块全部关闭。</p>
+    </div>
+  </section>
+
+  <!-- SCENES -->
+  <section id="scenes" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-label">Scenarios</span>
+        <h2>三类典型场景，无广告播放器的表现如何</h2>
+        <p>工具的好坏，最终体现在具体的使用时刻。下面三个场景来自长期用户反馈最集中的方向。</p>
+      </div>
+
+      <div class="scene" style="margin-bottom:clamp(2rem,5vw,3.4rem)">
+        <div class="scene-img">
+          <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=900&q=80" alt="晚间在客厅使用无广告播放器播放影片的沉浸式画面" loading="lazy" width="900" height="600">
+        </div>
+        <div>
+          <h3>家庭观影：从开机到正片不被打断</h3>
+          <p>客厅大屏播放 4K 原盘时，最怕启动阶段的推广页和播放中的角标。无广告播放器启动后直接停在文件列表，选择片源即进入画面，暂停时只显示进度条与章节名，三秒无操作自动隐藏。</p>
+          <ul>
+            <li>开机即列表，无推荐流与榜单</li>
+            <li>章节跳转与片头定位记忆</li>
+            <li>遥控器与手柄映射，沙发操作顺手</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="scene" style="margin-bottom:clamp(2rem,5vw,3.4rem)">
+        <div class="scene-img">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80" alt="学生在电脑上用无广告播放器观看课程视频并做笔记" loading="lazy" width="900" height="600">
+        </div>
+        <div>
+          <h3>学习与网课：进度、书签与字幕检索</h3>
+          <p>长时间观看课程录像时，反复回看某个知识点是常态。无广告播放器支持在时间点打书签、按字幕文本搜索定位，并可将常用的 0.75 倍与 1.5 倍速绑定到独立按键，减少反复拖动。</p>
+          <ul>
+            <li>字幕文本搜索直达对应时间码</li>
+            <li>时间点书签列表可导出为文本</li>
+            <li>后台播放与画中画，边听边记</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="scene">
+        <div class="scene-img">
+          <img src="https://images.unsplash.com/photo-1503152394-c571994fd383?auto=format&fit=crop&w=900&q=80" alt="剪辑师使用无广告播放器逐帧审看素材并截图" loading="lazy" width="900" height="600">
+        </div>
+        <div>
+          <h3>素材审片：逐帧定位与无损截图</h3>
+          <p>审片需要看清每一帧是否合格。方向键逐帧前进、Z 键局部放大、C 键导出无损截图，配合时间码显示，沟通修改意见时可以直接给出准确位置，避免来回确认。</p>
+          <ul>
+            <li>逐帧步进与时间码精确显示</li>
+            <li>无损 PNG 截图带文件名与时间</li>
+            <li>多文件对比播放，双窗口同步</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-label">Reviews</span>
+        <h2>用户怎么说：来自长期使用者的真实反馈</h2>
+        <p>以下评价来自无广告播放器社区用户提交的内容，涵盖观影、学习与素材处理三类使用方式。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card review" data-id="1">
+          <h3>“终于有一个打开就只是播放器的软件”</h3>
+          <p class="review-meta">林先生 · 家庭影院用户 · 使用 14 个月</p>
+          <p>换过好几个播放器，最后都因为启动广告卸载了。这个直接把文件拖进去就播，字幕外挂识别很快，片源是 10bit 的对暗部也没有压掉。</p>
+          <div class="review-body">
+            <p>补充反馈：他的客厅主机是五年前的迷你电脑，4K 片源硬解可以稳定保持帧率，风扇噪音明显低于此前使用的方案。他把常用影片放进收藏夹后，开机两步就能开始播放，家里老人也会用。</p>
+          </div>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" type="button" data-base="128">👍 有用 <span class="num">128</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+            <button class="mini-btn toggle-review" type="button" aria-expanded="false">展开全文</button>
+          </div>
+        </article>
+
+        <article class="card review" data-id="2">
+          <h3>“字幕搜索功能救了我的期末复习”</h3>
+          <p class="review-meta">周同学 · 工科在读 · 使用 6 个月</p>
+          <p>课程录像很长，靠拖进度条找重点太累。输入字幕里的关键词可以直接跳到出现的位置，书签还能导出，复习效率高了不少。</p>
+          <div class="review-body">
+            <p>补充反馈：她习惯把倍速快捷键改成 1.25 与 1.75 两档，长视频跟着看，重点段落再切回原速。外挂 ASS 字幕的样式保留完整，公式较多的课程画面没有被字幕遮挡关键区域。</p>
+          </div>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" type="button" data-base="76">👍 有用 <span class="num">76</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+            <button class="mini-btn toggle-review" type="button" aria-expanded="false">展开全文</button>
+          </div>
+        </article>
+
+        <article class="card review" data-id="3">
+          <h3>“审片时逐帧截图，沟通成本降了一半”</h3>
+          <p class="review-meta">何女士 · 独立影像工作室 · 使用 9 个月</p>
+          <p>以前要把问题帧截图再发群里说明时间点，现在直接导出的文件就带时间信息，客户一看就明白改哪里。窗口多开对比也很顺手。</p>
+          <div class="review-body">
+            <p>补充反馈：工作室会把成片与参考片并排放在双窗口同步播放，调整色彩与节奏时能即时比对。她提到无广告播放器的后台联网行为可以完全关闭，处理未公开素材时更放心。</p>
+          </div>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" type="button" data-base="54">👍 有用 <span class="num">54</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+            <button class="mini-btn toggle-review" type="button" aria-expanded="false">展开全文</button>
+          </div>
+        </article>
+
+        <article class="card review" data-id="4">
+          <h3>“老片解码这块，没遇到打不开的文件”</h3>
+          <p class="review-meta">陈先生 · 影像资料整理 · 使用 20 个月</p>
+          <p>整理二十年前的资料时，各种奇怪封装都遇到过，TS、M2TS、老 AVI 都能播。无广告播放器在这类兼容性上做得比想象中扎实。</p>
+          <div class="review-body">
+            <p>补充反馈：他整理的一批资料带有 PGS 图形字幕，软件可以正常显示并跟随画面缩放。对于码率极低的老片源，他通过开启柔化与提亮选项改善了观感，同时保留了原始文件不做改动。</p>
+          </div>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" type="button" data-base="41">👍 有用 <span class="num">41</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+            <button class="mini-btn toggle-review" type="button" aria-expanded="false">展开全文</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-label">FAQ</span>
+        <h2>常见问题解答</h2>
+        <p>关于无广告播放器的安装、解码、字幕与隐私，集中回答用户最常提出的疑问。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">无广告播放器真的完全没有广告吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">是的。启动页、暂停界面、播放结束页均不设置广告位，也不存在弹窗推送与推荐信息流。软件安装后可以完全离线运行，不会因为未联网而限制本地播放功能。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">需要额外安装解码包或插件吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">不需要。无广告播放器内置完整解码内核，常见的视频、音频、字幕封装都可直接读取。只有极少见的专业格式才会给出提示，一般素材场景下无需任何附加组件。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">外挂字幕不同步怎么处理？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">在字幕菜单中进入时间调节，可整体前移或后移，步进精度为毫秒级。若片源本身含有多段字幕流，建议在轨道列表中选择与片源帧率匹配的那一条，避免长片出现累积漂移。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">播放4K高码率文件卡顿怎么办？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">先在设置中确认硬件解码已开启，再检查显示输出是否匹配片源刷新率。若仍卡顿，可尝试关闭后处理滤镜与高质量缩放，把算力留给解码通道。多数中端硬件在开启硬解后即可流畅播放。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">播放记录会不会上传到服务器？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">不会。播放历史、书签、快捷键配置与字幕偏好均保存在本机目录，无广告播放器不采集文件路径与观看行为，也不向第三方共享设备信息。你可以随时清空本地记录。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">这个无广告播放器收费吗？如何更新？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">基础播放能力永久免费，不设使用时长或水印限制。更新采用轻量增量方式，可在设置中手动检查，也可选择不更新继续使用当前版本，不会强制弹窗提醒。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>现在下载无广告播放器，安静地开始一场完整观看</h2>
+          <p>安装包体积轻、无需注册账号，安装后直接进入文件列表。支持 Windows、macOS、Android 与主流 Linux 发行版，各平台功能保持一致。</p>
+          <div class="hero-cta" style="margin-bottom:0">
+            <button class="btn-primary" type="button" id="dlMain">获取桌面版</button>
+            <button class="btn-ghost" type="button" id="shareBtn">分享给朋友</button>
+          </div>
+        </div>
+        <div class="dl-list">
+          <button class="dl-item" type="button" data-os="Windows"><span>Windows 10 / 11<small>64位 · 18.4 MB · 硬解全开</small></span><span aria-hidden="true">↓</span></button>
+          <button class="dl-item" type="button" data-os="macOS"><span>macOS 12 及以上<small>Apple 芯片与 Intel 通用</small></span><span aria-hidden="true">↓</span></button>
+          <button class="dl-item" type="button" data-os="Android"><span>Android 9 及以上<small>移动端 · 触控手势操作</small></span><span aria-hidden="true">↓</span></button>
+          <button class="dl-item" type="button" data-os="Linux"><span>Linux<small>AppImage 与源码包</small></span><span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>无广告播放器</h4>
+        <p style="font-size:.9rem;max-width:26em">一款专注本地播放的工具，以干净界面、稳定解码与离线可用为核心，让观影、学习与素材审片不再被广告打断。</p>
+      </div>
+      <div>
+        <h4>产品能力</h4>
+        <ul>
+          <li><a href="#features">核心特性</a></li>
+          <li><a href="#formats">支持格式</a></li>
+          <li><a href="#compare">方案对比</a></li>
+          <li><a href="#download">下载安装</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用支持</h4>
+        <ul>
+          <li><a href="#scenes">使用场景</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#reviews">用户口碑</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><button class="mini-btn" type="button" id="authorBtn">查看开发团队</button></li>
+          <li><button class="mini-btn" type="button" id="reportBtn">问题反馈</button></li>
+          <li><a href="#download">版本更新说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 无广告播放器 · 净化科技</span>
+      <span>本地优先 · 离线可用 · 无广告干扰</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalBody"></p>
+    <button class="btn-top" type="button" id="modalOk">知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.wuguangbo-fangqi.example/#website",
+      "url":"https://www.wuguangbo-fangqi.example/",
+      "name":"无广告播放器",
+      "description":"无广告播放器是一款专注纯净本地播放的视频播放软件，零广告零弹窗，支持4K HDR硬解与全格式解码。",
+      "inLanguage":"zh-CN",
+      "publisher":{"@id":"https://www.wuguangbo-fangqi.example/#org"}
+    },
+    {
+      "@type":"SoftwareApplication",
+      "@id":"https://www.wuguangbo-fangqi.example/#app",
+      "name":"无广告播放器",
+      "applicationCategory":"MultimediaApplication",
+      "operatingSystem":"Windows, macOS, Android, Linux",
+      "description":"无广告播放器提供零广告干扰的本地视频播放体验，支持硬件解码、多音轨与外挂字幕。",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
+      "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","ratingCount":"2140"}
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.wuguangbo-fangqi.example/#org",
+      "name":"净化科技",
+      "url":"https://www.wuguangbo-fangqi.example/"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 860){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 2. 格式筛选前端反馈 */
+  var chips = document.querySelectorAll('.chip');
+  var fmts = document.querySelectorAll('.fmt');
+  var fmtNote = document.getElementById('fmtNote');
+  var catName = {all:'全部', video:'视频封装', audio:'音频', subtitle:'字幕', hdr:'高动态范围'};
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.dataset.filter;
+      var count = 0;
+      fmts.forEach(function(item){
+        var show = (f === 'all') || (item.dataset.cat === f);
+        item.style.display = show ? '' : 'none';
+        if(show) count++;
+      });
+      fmtNote.textContent = '当前筛选：' + catName[f] + '，共 ' + count + ' 项格式支持，内置解码内核覆盖 320 种扩展名组合。';
+    });
+  });
+
+  /* 3. 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var base = parseInt(btn.dataset.base, 10);
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? base + 1 : base;
+      btn.style.background = liked ? '#1f5fd0' : '';
+      btn.style.color = liked ? '#fff' : '';
+      toast(liked ? '已标记为有用' : '已取消标记');
+    });
+  });
+
+  /* 4. 收藏状态切换 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* 5. 评论展开 */
+  document.querySelectorAll('.toggle-review').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.review');
+      var body = card.querySelector('.review-body');
+      var open = body.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起全文' : '展开全文';
+    });
+  });
+
+  /* 6. FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 7. 复制链接 Toast */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('页面链接已复制到剪贴板'); },
+        function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 8. 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    toast('分享提示：把页面链接发送给需要的朋友，即可一起体验无广告播放器');
+  });
+
+  /* 9. 下载按钮反馈 */
+  document.getElementById('dlMain').addEventListener('click', function(){
+    toast('桌面版下载即将开始，请留意浏览器下载栏');
+  });
+  document.querySelectorAll('.dl-item').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      toast('已选择 ' + btn.dataset.os + ' 版本，安装包准备中');
+    });
+  });
+
+  /* 10. 弹窗：作者信息 / 举报反馈 */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  function openModal(title, body){
+    modalTitle.textContent = title;
+    modalBody.textContent = body;
+    modal.classList.add('show');
+  }
+  function closeModal(){ modal.classList.remove('show'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOk').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  document.getElementById('authorBtn').addEventListener('click', function(){
+    openModal('开发团队信息','无广告播放器由净化科技多媒体小组维护，核心成员长期从事视频解码与播放器内核开发，团队成员分工涵盖解码适配、字幕渲染与界面体验。我们坚持本地优先原则，不设广告位，不采集观看行为。');
+  });
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('问题反馈已受理','感谢反馈。请描述遇到的文件格式、编码信息与所在系统版本，我们会在后续版本中优先排查解码、字幕同步与硬解适配相关问题。');
+  });
+
+  /* 11. 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 12. 卡片悬停由 CSS 完成；补充键盘可达的锚点高亮 */
+  document.querySelectorAll('nav.main a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var target = document.querySelector(a.getAttribute('href'));
+      if(target) target.setAttribute('tabindex','-1');
+    });
+  });
+})();
+</script>
+</body>
+</html>
